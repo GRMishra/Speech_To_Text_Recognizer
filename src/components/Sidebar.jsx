@@ -1,23 +1,43 @@
 import React from 'react';
-import { useTheme } from '../context/ThemeContext';
 
-export default function Sidebar() {
-  const { darkMode } = useTheme();
+export default function Sidebar({ theme = 'light' }) {
+  // theme prop: 'light' or 'dark'
+  const isDark = theme === 'dark';
+
   return (
-    <nav className="d-flex flex-column p-3" style={{ width: 240, minHeight: '100vh', borderRight: '1px solid rgba(255,255,255,0.04)' }}>
+    <nav
+      className="d-flex flex-column p-3"
+      style={{
+        width: '240px',
+        minHeight: '95%', // full viewport height
+        borderRight: '1px solid rgba(0,0,0,0.08)',
+        backgroundColor: isDark ? '#1c1e26' : '#fff', // dark/light background
+        color: isDark ? '#f1f1f1' : '#212529', // text color
+        boxSizing: 'border-box', // include padding in width/height
+        boxShadow: isDark
+          ? '2px 0 8px rgba(0,0,0,0.5)'   // darker shadow for dark mode
+          : '2px 0 8px rgba(0,0,0,0.1)',  // lighter shadow for light mode
+      }}
+    >
+      {/* Header */}
       <div className="mb-4">
         <h5 className="mb-0">Speech Dashboard</h5>
-        <small className="text-muted">Transcribe • Export • History</small>
+        <small className="text-muted" style={{ color: isDark ? '#ccc' : '#6c757d' }}>
+          Transcribe • Export • History
+        </small>
       </div>
 
+      {/* Navigation */}
       <div className="d-grid gap-2">
-        <a className="btn btn-outline-primary" href="#editor">Editor</a>
-        <a className="btn btn-outline-secondary" href="#history">History</a>
+        <a
+          className={`btn ${isDark ? 'btn-light' : 'btn-primary'}`}
+          href="#editor"
+        >
+          🎤 Editor
+        </a>
       </div>
 
-      <div className="mt-auto pt-4 small text-muted">
-        Theme: {darkMode ? 'Dark' : 'Light'}
-      </div>
+     
     </nav>
   );
 }
